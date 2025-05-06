@@ -1,0 +1,214 @@
+﻿@model Alumini_Registration.Models.AluminiDTO
+
+<style>
+    .required-label::after {
+        content: " *";
+        color: red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        function FieldsBasedOnCountry() {
+            var selectedCountry = $('#hscoursecountry').val();
+            if (selectedCountry === "India") {
+
+                $('#HSIndia_Course').closest('.row').show();
+                $('#HSIndia_ProgramAndUniversity').closest('.row').show();
+                $('#HSIndia_ProofPath').closest('.row').show();
+
+                $('#HSAbroad_Course').closest('.row').hide();
+                $('#HSAbroad_ProgramAndUniversity').closest('.row').hide();
+                $('#HSAbroad_ProofPath').closest('.row').hide();
+
+
+                $('#HSAbroad_Course').val("");
+                $('#HSAbroad_ProgramAndUniversity').val("");
+                $('#HSAbroad_ProofPath').val("");
+            } else if (selectedCountry === "Abroad") {
+
+                $('#HSAbroad_Course').closest('.row').show();
+                $('#HSAbroad_ProgramAndUniversity').closest('.row').show();
+                $('#HSAbroad_ProofPath').closest('.row').show();
+
+                $('#HSIndia_Course').closest('.row').hide();
+                $('#HSIndia_ProgramAndUniversity').closest('.row').hide();
+                $('#HSIndia_ProofPath').closest('.row').hide();
+
+                // Clear HSIndia fields
+                $('#HSIndia_Course').val("");
+                $('#HSIndia_ProgramAndUniversity').val("");
+                $('#HSIndia_ProofPath').val("");
+            } else {
+
+                $('#HSIndia_Course').closest('.row').hide();
+                $('#HSIndia_ProgramAndUniversity').closest('.row').hide();
+                $('#HSIndia_ProofPath').closest('.row').hide();
+
+                $('#HSAbroad_Course').closest('.row').hide();
+                $('#HSAbroad_ProgramAndUniversity').closest('.row').hide();
+                $('#HSAbroad_ProofPath').closest('.row').hide();
+
+
+                $('#HSIndia_Course').val("");
+                $('#HSIndia_ProgramAndUniversity').val("");
+                $('#HSIndia_ProofPath').val("");
+                $('#HSAbroad_Course').val("");
+                $('#HSAbroad_ProgramAndUniversity').val("");
+                $('#HSAbroad_ProofPath').val("");
+            }
+        }
+
+
+        $('#hscoursecountry').change(function () {
+            FieldsBasedOnCountry();
+        });
+
+
+        FieldsBasedOnCountry();
+
+        $('#nextButton').click(function () {
+            if (!$('#higherStudiesForm').valid()) {
+                return;
+            }
+
+            var formData = {
+        HSIndia_Course: $('#HSIndia_Course').val(),
+        HSIndia_ProgramAndUniversity: $('#HSIndia_ProgramAndUniversity').val(),
+        HSIndia_ProofPath: $('#HSIndia_ProofPath').val(),
+        HSAbroad_Course: $('#HSAbroad_Course').val(),
+        HSAbroad_ProgramAndUniversity: $('#HSAbroad_ProgramAndUniversity').val(),
+        HSAbroad_ProofPath: $('#HSAbroad_ProofPath').val(),
+        States_National_internation: $('#States_National_internation').val(),
+        ScoreCard_FilePath: $('#ScoreCard_FilePath').val()
+    };
+
+    $.ajax({
+        url: '@Url.Action("SaveStep3", "Membership")',
+        type: 'POST',
+        data: JSON.stringify(formData),
+        contentType: 'application/json',
+        success: function () {
+            // Redirect to Registration4 on success
+            window.location.href = '@Url.Action("Registration4", "Membership")';
+        },
+        error: function () {
+            alert("Error saving data. Please try again.");
+        }
+    });
+        });
+        $('#previousButton').click(function () {
+            window.location.href = '@Url.Action("Registration2", "Membership")';
+        });
+
+    });
+</script>
+
+@using (Html.BeginForm("SaveStep3", "Membership", FormMethod.Post, new { @id = "higherStudiesForm" }))
+{
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-12">
+                <h3 class="text-warning">Higher Studies and Exams</h3>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom:20px">
+            <div class="text-danger"> * indicates required field</div><br /><br />
+            <div class="col-lg-3"></div>
+            <div class="col-lg-7">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <!-- Dropdown for selecting country -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Select Country</label></div>
+                    <div class="col-lg-7">
+                        <select id="hscoursecountry" class="form-control">
+                            <option value="">- Select -</option>
+                            <option value="India">India</option>
+                            <option value="Abroad">Abroad</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dropdown for HSIndia_Course -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Higher Studies (India)</label></div>
+                    <div class="col-lg-7">
+                        @Html.DropDownListFor(m => m.HSIndia_Course, new SelectList(new[] { "- Select -", "PG", "PG DIPLOMA", "MPHIL", "PhD", "Other" }), new { @class = "form-control", id = "HSIndia_Course" })
+                        @Html.ValidationMessageFor(m => m.HSIndia_Course, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Program and University Field for India -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Details of Program and University (India)</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.HSIndia_ProgramAndUniversity, new { @class = "form-control", id = "HSIndia_ProgramAndUniversity" })
+                        @Html.ValidationMessageFor(m => m.HSIndia_ProgramAndUniversity, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Proof Path Field for India -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Attach Proof (India)</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.HSIndia_ProofPath, new { @class = "form-control", id = "HSIndia_ProofPath", type = "file" })
+                        @Html.ValidationMessageFor(m => m.HSIndia_ProofPath, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Dropdown for HSAbroad_Course -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Higher Studies (Abroad)</label></div>
+                    <div class="col-lg-7">
+                        @Html.DropDownListFor(m => m.HSAbroad_Course, new SelectList(new[] { "- Select -", "PG", "PG DIPLOMA", "MPHIL", "PhD", "Other" }), new { @class = "form-control", id = "HSAbroad_Course" })
+                        @Html.ValidationMessageFor(m => m.HSAbroad_Course, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Program and University Field for Abroad -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Details of Program and University (Abroad)</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.HSAbroad_ProgramAndUniversity, new { @class = "form-control", id = "HSAbroad_ProgramAndUniversity" })
+                        @Html.ValidationMessageFor(m => m.HSAbroad_ProgramAndUniversity, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <!-- Proof Path Field for Abroad -->
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Attach Proof (Abroad)</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.HSAbroad_ProofPath, new { @class = "form-control", id = "HSAbroad_ProofPath", type = "file" })
+                        @Html.ValidationMessageFor(m => m.HSAbroad_ProofPath, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">State/National/International Level Exams</label></div>
+                    <div class="col-lg-7">
+                        @Html.DropDownListFor(m => m.States_National_internation, new SelectList(new[] { "- Select Exam -", "IIT", "NET", "GATE", "TOFEL", "GRE", "SLET", "GMAT", "JAM", "Civil Services", "CAT", "IELTS", "CPGET", "NA" }), new { @class = "form-control", id = "States_National_internation" })
+                        @Html.ValidationMessageFor(m => m.States_National_internation, "", new { @class = "text-danger" })
+                    </div>
+                </div><br />
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Attach Proof (Scorecard)</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.ScoreCard_FilePath, new { @class = "form-control", id = "ScoreCard_FilePath", type = "file" })
+                        @Html.ValidationMessageFor(m => m.ScoreCard_FilePath, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-2"></div>
+                <div class="d-flex justify-content-between">
+                    <button type="button" id="previousButton" class="btn btn-secondary">
+                        Previous
+                    </button>
+                    <button type="button" id="nextButton" class="btn btn-primary">
+                        Next
+                    </button>
+                </div>
+
+            </div>
+    </div>
+        </div>
+}
+

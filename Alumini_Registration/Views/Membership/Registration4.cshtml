@@ -1,0 +1,129 @@
+﻿@model Alumini_Registration.Models.AluminiDTO
+
+<style>
+    .required-label::after {
+        content: " *";
+        color: red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+
+        $('#EntrepreneurshipORstartUps').change(function () {
+            var selectedValue = $(this).val();
+            if (selectedValue === "yes") {
+                $('#ESValidate').closest('.row').show();
+            } else {
+                $('#ESValidate').closest('.row').hide();
+                $('#ESValidate').val('');
+            }
+        });
+
+      
+
+        $('#submitButton').click(function () {
+            if (!$('#entrepreneurshipForm').valid()) {
+                return;
+            }
+            var step4Data = {
+                EntrepreneurshipORstartUps: $('#EntrepreneurshipORstartUps').val(),
+                ESProof: $('#ESProof').val(),
+                AreaOfInterest: $('#AreaOfInterest').val(),
+                OtherOccupations: $('#OtherOccupations').val()
+            };
+
+            $.ajax({
+                url: '@Url.Action("SubmitAllSteps", "Membership")',
+                type: 'POST',
+                data: JSON.stringify(step4Data),
+                contentType: 'application/json; charset=utf-8',
+                success: function () {
+                    alert("Registration completed successfully!");
+                    window.location.href = '@Url.Action("Mainpage", "Membership")';
+                },
+                error: function () {
+                    alert("Error submitting the form.");
+                }
+            });
+        });
+
+        $('#previousButton').click(function () {
+            window.location.href = '@Url.Action("Registration3", "Membership")';
+        });
+    });
+</script>
+@using (Html.BeginForm("SubmitAllSteps", "Membership", FormMethod.Post, new { @id = "entrepreneurshipForm" }))
+{
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-12">
+                <h3 class="text-warning">Entrepreneurship and Declaration</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="text-danger"> * indicates required field</div><br /><br />
+            <div class="col-lg-3"></div>
+            <div class="col-lg-7">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Are you an entrepreneur/Do you have a startup? If yes, upload proof</label></div>
+                    <div class="col-lg-7">
+                        @Html.DropDownListFor(m => m.EntrepreneurshipORstartUps, new SelectList(new[] { "- Select -", "yes", "no" }), new { @class = "form-control", id = "EntrepreneurshipORstartUps" })
+                        @Html.ValidationMessageFor(m => m.EntrepreneurshipORstartUps, "", new { @class = "text-danger" })
+                    </div>
+                </div><br />
+
+                <div class="row"  id="ESValidate" style="display: none;margin-bottom:20px">
+                    <div class="col-lg-5"><label class="required-label">Attach Proof</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.ESProof, new { @class = "form-control", id = "ESProof", type = "file" })
+                        @Html.ValidationMessageFor(m => m.ESProof, "", new { @class = "text-danger" })
+                    </div>
+                </div><br />
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-5"><label>Mention Details If Any</label></div>
+                    <div class="col-lg-7">
+                        @Html.TextBoxFor(m => m.OtherOccupations, new { @class = "form-control", id = "OtherOccupations" })
+                        @Html.ValidationMessageFor(m => m.OtherOccupations, "", new { @class = "text-danger" })
+                    </div>
+                </div><br />
+
+                <div class="row">
+                    <div class="col-lg-5"><label class="required-label">Area Of Interest</label></div>
+                    <div class="col-lg-7">
+                        @Html.DropDownListFor(m => m.AreaOfInterest, new SelectList(new[] { "- Select -", "Education", "Environment", "Health", "Facilities" }), new { @class = "form-control", id = "AreaOfInterest" })
+                        @Html.ValidationMessageFor(m => m.AreaOfInterest, "", new { @class = "text-danger" })
+                    </div>
+                </div><br />
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <input type="checkbox"  /> I hereby solemnly acknowledge and declare that the above-mentioned details are true to the best of my knowledge.<br />
+                        As an alumnus, I feel privileged to be associated with my alma mater in giving back to the community through my institution to shape future generations.
+                    </div>
+                </div><br />
+
+                <div class="col-lg-2"></div>
+                <div class="d-flex justify-content-between">
+                    <button type="button" id="previousButton" class="btn btn-secondary">
+                        Previous
+                    </button>
+                    <button type="button" id="submitButton" class="btn btn-primary">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+
+
+
+
+

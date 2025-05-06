@@ -1,0 +1,74 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <title>Alumni Registration</title>
+</head>
+<body>
+    <header class="bg-light border-bottom style="padding-top: 10px; padding-bottom: 5px;"">
+        <div class="container">
+            <div class="row align-items-center">
+            <div class="col-lg-3">
+            <img src="~/Images/alumini.png" alt="Alumni Logo" style="height:200px;"  />
+            </div>
+                <div class="col-lg-9">
+                <h2 class="text-primary" >ALUMNI REGISTRATION AND LIFE MEMBERSHIP FORM</h2>
+                <small>
+                    St. Ann's  Annsoiree Committee
+                </small>
+                    </div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+       <div class="row">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8">
+            <p>St. Ann's Soirée Committee extends a hearty welcome to our Association. We congratulate you on the successful completion of your Undergraduate or Postgraduate programs in various disciplines.</p><br />
+
+            <h4><strong>About SAAC</strong></h4>
+            <strong>Vision:</strong> <br />
+            To create a strong network of Alumni who are engaged and connected with the institution and contribute to its growth and success.<br>
+            <strong>Mission:</strong><br />
+            To foster a sense of community among Alumni and provide opportunities for engagement with the college through networking events, mentorship programs, and volunteering opportunities.<br /><br />
+
+            <p><u><strong>#JOIN US#CONTRIBUTE# BE A CHANGE MAKER and LEAVE A LASTING <br />
+                           IMPACT ON FUTURE GENERATIONS.
+                </strong></u></p><br />
+
+            <p><strong>Alumni contributions will be utilized for scholarships for needy students, healthcare, and outreach activities.</strong></p><br />
+
+            <p><strong>Become a <em>Life Member</em> and stay connected to your <em>Alma Mater</em> by following these simple steps:</strong></p><br />
+
+            <ul>
+                <li><strong>Step 1:</strong> 
+                Scan the QR code to pay ₹1000/- and upload the payment receipt.
+                </li>
+                <li><strong>Step 2:</strong>
+                Fill out all the required details in each section.
+                </li>
+                <li><strong>Step 3:</strong> 
+                Upload the necessary documents related to higher education, placement, or startups. <em>(Note: File size should be less than 1MB)</em>
+                </li>
+                <li><strong>Step 4:</strong> Click SUBMIT to receive your Membership Certificate via email.</li>
+            </ul>
+                </div>
+            <div class="col-lg-2"></div>
+        </div>
+
+    </div>
+    
+    <br /><br />
+    <div class="container ">
+        @RenderBody()
+    </div>
+</body>
+</html>

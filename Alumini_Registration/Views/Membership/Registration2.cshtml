@@ -1,0 +1,132 @@
+﻿@model Alumini_Registration.Models.AluminiDTO
+
+
+<style>
+    .required-label::after {
+        content: " *";
+        color: red;
+    }
+</style>
+<script>
+$(document).ready(function () {
+
+
+    $('#nextButton').click(function () {
+        
+        if (!$('#employmentForm').valid()) {
+            return;
+        }
+        var contactValue = $('#ContactNumber').val();
+       
+        var formData = {
+            CurrentStatus: $('#CurrentStatus').val(),
+            PlacementType: $('#PlacementType').val(),
+            NameOfTheCompany: $('#NameOfTheCompany').val(),
+            Designation: $('#Designation').val(),
+            AnnualPackage: $('#AnnualPackage').val(),
+            ContactNumber: contactValue === "" ? 0 : parseInt(contactValue),
+        };
+
+        $.ajax({
+            url: '@Url.Action("SaveStep2", "Membership")',
+            type: 'POST',
+            data: JSON.stringify(formData),
+            contentType: 'application/json',
+            success: function () {
+                window.location.href = '@Url.Action("Registration3", "Membership")';
+            },
+            error: function () {
+                alert("Error saving data.");
+            }
+        });
+    }); 
+
+                $('#previousButton').click(function () {
+                window.location.href = '@Url.Action("Registration1", "Membership")';
+                });
+});
+ </script>
+
+
+                @using (Html.BeginForm("SaveStep2", "Membership", FormMethod.Post, new { @id = "employmentForm" }))
+                {
+                    <div class="container">
+                        <div class="row text-center">
+                            <div class="col-lg-12">
+                                <h3 class="text-warning">Employment Details</h3>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-bottom:20px">
+                            <div class="text-danger"> * indicates required field</div><br /><br />
+                            <div class="col-lg-3"></div>
+                            <div class="col-lg-7">
+                                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Current Status</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.DropDownListFor(m => m.CurrentStatus, new SelectList(new[] { "- Select -", "placement", "Higher Education", "Enterpreneurship/Startup", "Other" }), new { @class = "form-control", id = "CurrentStatus" })
+                                        @Html.ValidationMessageFor(m => m.CurrentStatus, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Placement Type</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.DropDownListFor(m => m.PlacementType, new SelectList(new[] { "- Select -", "ONcampus", "OFFCampus", "Other" }), new { @class = "form-control", id = "PlacementType" })
+                                        @Html.ValidationMessageFor(m => m.PlacementType, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Name of the Company</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(m => m.NameOfTheCompany, new { @class = "form-control", id = "NameOfTheCompany" })
+                                        @Html.ValidationMessageFor(m => m.NameOfTheCompany, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Designation</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(m => m.Designation, new { @class = "form-control", id = "Designation" })
+                                        @Html.ValidationMessageFor(m => m.Designation, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Annual Package</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(m => m.AnnualPackage, new { @class = "form-control", id = "AnnualPackage" })
+                                        @Html.ValidationMessageFor(m => m.AnnualPackage, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-bottom:20px">
+                                    <div class="col-lg-5"><label class="required-label">Contact Number</label></div>
+                                    <div class="col-lg-7">
+                                        @Html.TextBoxFor(m => m.ContactNumber, new { @class = "form-control", id = "ContactNumber" ,type="text" })
+                                        @Html.ValidationMessageFor(m => m.ContactNumber, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2"></div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" id="previousButton" class="btn btn-secondary">
+                                        Previous
+                                    </button>
+                                    <button type="button" id="nextButton" class="btn btn-primary">
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+
+
+
+
+

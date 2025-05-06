@@ -1,0 +1,176 @@
+﻿@model Alumini_Registration.Models.AluminiDTO
+
+<style>
+    .required-label::after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $('#identityType').change(function () {
+            var selectedValue = $(this).val();
+            if (selectedValue === "Aadhar") {
+                $('#aadharField').show();
+                $('#panField').hide();
+                $('#panNumber').val('');
+            } else if (selectedValue === "Pan") {
+                $('#panField').show();
+                $('#aadharField').hide();
+                $('#AadharNumber').val('');
+            } else {
+                $('#aadharField').hide();
+                $('#panField').hide();
+            }
+        });
+
+        $('#nextButton').click(function () {
+
+            if (!$('#aluminiForm').valid()) {
+                return;
+            }
+            var AdmNo = $('#AdmissionNumber').val();
+            var numericOnly = AdmNo.replace(/\D/g, ''); 
+            var admissionNumberInt = numericOnly === "" ? 0 : BigInt(numericOnly);
+            var formData = {
+                AdmissionNumber: admissionNumberInt.toString(),
+                StudentName: $('#StudentName').val(),
+                Email: $('#Email').val(),
+                Branch: $('#Branch').val(),
+                PhotoPath: $('#PhotoPath').val(),
+                Graduation: $('#Graduation').val(),
+                AadharNumber: $('#AadharNumber').val(),
+                panNumber: $('#panNumber').val(),
+                IdentityProof: $('#IdentityProof').val()
+            };
+
+            $.ajax({
+                url: '@Url.Action("SaveStep1", "Membership")',
+                type: 'POST',
+                data: JSON.stringify(formData),
+                contentType: 'application/json',
+                success: function () {
+                    window.location.href = '@Url.Action("Registration2", "Membership")';
+                },
+                error: function () {
+                    alert("Error saving data.");
+                }
+            });
+        });
+    });
+</script>
+
+<div class="container">
+    <div class="row text-center ">
+        <div class="col-lg-12">
+            <h3 class="text-warning">Basic Details</h3>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 text-danger">* indicates required field</div>
+    </div>
+
+    <div class="row align-content-center">
+        <div class="col-lg-4"></div>
+        <div class="col-lg-8">
+
+            @using (Html.BeginForm("SaveStep1", "Membership", FormMethod.Post, new { id = "aluminiForm" }))
+            {
+
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Admission Number </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.AdmissionNumber, new { @class = "form-control", id = "AdmissionNumber" })
+                        @Html.ValidationMessageFor(m => m.AdmissionNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Name Of The Candidate </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.StudentName, new { @class = "form-control", id = "StudentName" })
+                        @Html.ValidationMessageFor(m => m.StudentName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row " style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Email </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", id = "Email" })
+                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Branch </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.Branch, new { @class = "form-control", id = "Branch" })
+                        @Html.ValidationMessageFor(m => m.Branch, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Upload Payment Receipt </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.PhotoPath, new { @class = "form-control", type = "file", id = "PhotoPath" })
+                        @Html.ValidationMessageFor(m => m.PhotoPath, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Program </label></div>
+                    <div class="col-lg-8">
+                        @Html.DropDownListFor(m => m.Graduation, new SelectList(new[] { "Under Graduate", "Post Graduate" }), "-- Select Program --", new { @class = "form-control", id = "Graduation" })
+                        @Html.ValidationMessageFor(m => m.Graduation, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Identity Proof (Aadhar/PAN)</label></div>
+                    <div class="col-lg-8">
+                        @Html.DropDownListFor(m => m.IdentityType,
+                            new SelectList(new[] {
+                                new { Value = "", Text = "-- Select --" },
+                                new { Value = "Aadhar", Text = "Aadhar Number" },
+                                new { Value = "Pan", Text = "PAN Number" }
+                            }, "Value", "Text"),
+                            new { @class = "form-control", id = "identityType" })
+                    </div>
+                </div>
+
+
+                <div class="row" id="aadharField" style="display: none;margin-bottom:20px;">
+                    <div class="col-lg-4"><label class="required-label">Aadhar Number</label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.AadharNumber, new { @class = "form-control", id = "AadharNumber" })
+                        @Html.ValidationMessageFor(m => m.AadharNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row" id="panField" style="display: none; margin-bottom: 20px">
+                    <div class="col-lg-4"><label class="required-label">PAN Number</label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.panNumber, new { @class = "form-control", id = "panNumber" })
+                        @Html.ValidationMessageFor(m => m.panNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:20px">
+                    <div class="col-lg-4"><label class="required-label">Attach Proof </label></div>
+                    <div class="col-lg-8">
+                        @Html.TextBoxFor(m => m.IdentityProof, new { @class = "form-control", type = "file", id = "IdentityProof" })
+                        @Html.ValidationMessageFor(m => m.IdentityProof, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 text-end">
+                        <button type="button" id="nextButton" class="btn btn-primary">Next</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
